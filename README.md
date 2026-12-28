@@ -26,7 +26,15 @@ Prerequisites: a Kubernetes cluster, the NGINX Ingress Controller, and a DNS nam
      --key=path/to/tls.key
    ```
 
-3. Apply the manifests:
+3. Install cert-manager, then update `change-me@example.com` in `K8s/cert-manager.yaml`, and apply the manifest:
+
+   ```bash
+   kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml
+   # Wait until cert-manager pods are ready.
+   kubectl apply -f K8s/cert-manager.yaml
+   ```
+
+4. Apply the application manifests:
 
    ```bash
    kubectl apply -f K8s/deployment.yaml \
@@ -34,7 +42,7 @@ Prerequisites: a Kubernetes cluster, the NGINX Ingress Controller, and a DNS nam
      -f K8s/ingress.yaml
    ```
 
-4. Visit `https://your-dns-name/`. The Ingress redirects HTTP to HTTPS.
+5. Visit `https://your-dns-name/`. cert-manager will issue and renew the TLS certificate automatically, and the Ingress redirects HTTP to HTTPS.
 
 The TLS certificate and private key are deliberately not committed. For automated certificate renewal, use cert-manager with an issuer configured for your cluster.
 
